@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>주문하기 | 기억을걷다</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>사진·영상 복원 주문</h2>
+
+    <label>사진 수량</label>
+    <div class="qty">
+      <button onclick="changeQty(-1)">-</button>
+      <span id="qty">1</span>
+      <button onclick="changeQty(1)">+</button>
+    </div>
+
+    <p>사진 1장당 10,000원</p>
+
+    <label>사진 업로드</label>
+    <input type="file" multiple>
+
+    <label>성함</label>
+    <input type="text" placeholder="성함 입력">
+
+    <label>연락처</label>
+    <input type="text" placeholder="010-0000-0000">
+
+    <button class="btn" onclick="order()">주문 접수</button>
+
+    <div id="result"></div>
+  </div>
+
+<script>
+let qty = 1;
+function changeQty(n){
+  qty += n;
+  if(qty < 1) qty = 1;
+  if(qty > 10) qty = 10;
+  document.getElementById('qty').innerText = qty;
+}
+
+function order(){
+  const price = qty * 10000;
+  document.getElementById('result').innerHTML = `
+    <h3>주문이 접수되었습니다</h3>
+    <p>총 금액: ${price.toLocaleString()}원</p>
+    <p>
+      국민은행 000-0000-0000<br>
+      예금주: 기억을걷다<br><br>
+      입금 확인 후 제작이 시작됩니다.
+    </p>
+  `;
+}
+</script>
+
+</body>
+</html>
